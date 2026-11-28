@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.Title}} | SUKA MOTO</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content-wrap">
+        <div class="navbar">
+          <a href="/" class="brand-group">
+            <span class="brand-main">SUKA MOTO</span>
+            <span class="brand-sub">Invitation</span>
+          </a>
+        </div>
+        <div class="auth-card">
+          <h2>Panel Admin</h2>
+          <p class="auth-alt">Masuk sebagai {{.User.Email}}.</p>
+          {{ if .Orders }}
+          <div class="order-list">
+            {{ range .Orders }}
+            <div class="order-item">
+              <strong>{{ .TemplateName }}</strong>
+              <span class="tmpl-dur">{{ .PackageName }} · {{ .Code }}</span>
+              <span class="tmpl-price">{{ .AmountFormatted }}</span>
+              <span class="tmpl-dur">{{ .StatusLabel }}</span>
+            </div>
+            {{ end }}
+          </div>
+          {{ end }}
+          <form method="POST" action="/logout"><button type="submit" class="auth-btn">Keluar</button></form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

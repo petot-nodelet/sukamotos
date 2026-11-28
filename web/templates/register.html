@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.Title}} | SUKA MOTO</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content-wrap">
+        <div class="navbar">
+          <a href="/" class="brand-group">
+            <span class="brand-main">SUKA MOTO</span>
+            <span class="brand-sub">Invitation</span>
+          </a>
+        </div>
+        <div class="auth-card">
+          <h2>Daftar</h2>
+          {{if .Error}}<p class="auth-error">{{.Error}}</p>{{end}}
+          <form method="POST" action="/register">
+            <input type="hidden" name="next" value="{{.Next}}" />
+            <label>Nama lengkap
+              <input name="full_name" value="{{.FullName}}" maxlength="100" required autofocus />
+            </label>
+            <label>Email
+              <input type="email" name="email" value="{{.Email}}" required />
+            </label>
+            <label>No. WhatsApp (opsional)
+              <input type="tel" name="phone" value="{{.Phone}}" maxlength="20" />
+            </label>
+            <label>Password
+              <input type="password" name="password" minlength="8" maxlength="72" placeholder="Minimal 8 karakter" required />
+            </label>
+            <button type="submit" class="auth-btn">Daftar</button>
+          </form>
+          <p class="auth-alt">Sudah punya akun? <a href="/login">Masuk</a></p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.Title}} | SUKA MOTO</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content-wrap">
+        <div class="navbar">
+          <a href="/" class="brand-group">
+            <span class="brand-main">SUKA MOTO</span>
+            <span class="brand-sub">Invitation</span>
+          </a>
+        </div>
+        <div class="auth-card">
+          <h2>Masuk</h2>
+          {{if .Error}}<p class="auth-error">{{.Error}}</p>{{end}}
+          <form method="POST" action="/login" autocomplete="on">
+            <input type="hidden" name="next" value="{{.Next}}" />
+            <label>Email
+              <input type="email" name="email" value="{{.Email}}" required autofocus />
+            </label>
+            <label>Password
+              <input type="password" name="password" required />
+            </label>
+            <button type="submit" class="auth-btn">Masuk</button>
+          </form>
+          <p class="auth-alt">Belum punya akun? <a href="/register">Daftar</a></p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

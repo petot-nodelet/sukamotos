@@ -1,0 +1,49 @@
+# Environment lokal. Contoh konfigurasi (.env.example) tetap dilacak.
+.env
+.env.*
+!.env.example
+
+# SQLite dan jurnal runtime
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Upload, data runtime, dan log
+/data/
+/uploads/
+*.log
+
+# Binary build dan artefak tes
+/bin/
+/dist/
+/starter
+*.exe
+*.test
+coverage.out
+cover.out
+vendor/
+__debug_bin*
+
+# Cache Go
+*.prof
+*.out
+
+# Arsip backup
+/bak/
+*.zip
+
+# Sementara dan cache
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.cache/
+
+# Konfigurasi lokal IDE
+.idea/
+.vscode/
+*.local

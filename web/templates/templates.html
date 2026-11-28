@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ .Title }} | SUKA MOTO</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content-wrap">
+        <div class="navbar">
+          <a href="/" class="brand-group">
+            <span class="brand-main">SUKA MOTO</span>
+            <span class="brand-sub">Invitation</span>
+          </a>
+          <div class="nav-actions">
+            <button id="hamburgerBtn" class="hamburger-btn" type="button" aria-label="Menu">
+              ☰
+            </button>
+            <div id="menuDropdown" class="menu-dropdown">
+              <a href="/">Home</a>
+              <div class="menu-label">Kategori Paket</div>
+              <a href="/templates?package_id=1">Silver Package</a>
+              <a href="/templates?package_id=2">Gold Package</a>
+              <a href="/templates?package_id=3">Platinum VIP</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/" class="back-link">← Kembali ke Beranda</a>
+
+        <div class="page-heading">
+          <h2>{{ .PackageName }}</h2>
+          <p>Pilih template eksklusif sesuai tema pernikahan Anda</p>
+        </div>
+
+        <div class="template-grid">
+          {{ if .Templates }}
+            {{ range .Templates }}
+            <div class="tmpl-card">
+              <div class="tmpl-img">
+                {{ if .DiscountLabel }}
+                <span class="badge-disc">{{ .DiscountLabel }}</span>
+                {{ end }}
+                <img src="{{ .ThumbnailURL }}" alt="{{ .Name }}" />
+              </div>
+              <div class="tmpl-info">
+                <div>
+                  <h4>{{ .Name }}</h4>
+                  <span class="tmpl-price">{{ .PriceFormatted }}</span>
+                  {{ if .OriginalFormatted }}
+                  <span class="tmpl-price-old">{{ .OriginalFormatted }}</span>
+                  {{ end }}
+                  <span class="tmpl-dur">{{ .DurationLabel }}</span>
+                </div>
+                {{ if .CanSelect }}
+                <a href="/template-action?id={{ .ID }}" class="preview-btn">Pilih Template</a>
+                {{ else }}
+                <span class="preview-btn is-disabled">Tidak tersedia</span>
+                {{ end }}
+              </div>
+            </div>
+            {{ end }}
+          {{ else }}
+            <p style="grid-column: span 2; text-align: center; color: #71717a; font-size: 12px; padding: 30px;">
+              Belum ada template di paket ini.
+            </p>
+          {{ end }}
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="footer-brand">SUKA MOTO</div>
+        <div class="footer-tagline">Visual storyteller | Portrait & editorial</div>
+        <a href="https://www.sukamoto.web.id/" target="_blank" rel="noopener" class="footer-web">
+          www.sukamoto.web.id
+        </a>
+        <div class="copyright">
+          <span>© 2026 SUKA MOTO. All Rights Reserved.</span>
+          <a href="/admin" class="admin-footer-link" title="Admin Control">Admin</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>

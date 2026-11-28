@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ .Title }} | SUKA MOTO</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content-wrap">
+        <div class="navbar">
+          <a href="/" class="brand-group">
+            <span class="brand-main">SUKA MOTO</span>
+            <span class="brand-sub">Invitation</span>
+          </a>
+        </div>
+        <a href="/templates?package_id={{ .PackageID }}" class="back-link">← Kembali ke koleksi</a>
+        <div class="auth-card">
+          <h2>{{ .TemplateName }}</h2>
+          <p class="auth-alt">{{ .PackageName }} · {{ .DurationLabel }}</p>
+          {{ if .Error }}<p class="auth-error">{{ .Error }}</p>{{ end }}
+          {{ if .Available }}
+            <span class="tmpl-price">{{ .FinalPrice }}</span>
+            {{ if .OriginalPrice }}<span class="tmpl-price-old">{{ .OriginalPrice }}</span>{{ end }}
+            {{ if .DiscountLabel }}<p class="auth-alt">Diskon {{ .DiscountLabel }} sudah dihitung pada total.</p>{{ end }}
+            <form method="POST" action="/template-action">
+              <input type="hidden" name="template_id" value="{{ .TemplateID }}" />
+              <button type="submit" class="auth-btn">Buat Pesanan</button>
+            </form>
+          {{ else }}
+            <p class="auth-error">{{ .Unavailable }}</p>
+            <a href="/" class="preview-btn">Kembali ke beranda</a>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
